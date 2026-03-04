@@ -1,4 +1,6 @@
+import { Location } from '#/content/location'
 import { createFileRoute } from '@tanstack/react-router'
+import { Link } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/')({ component: App })
 
@@ -8,29 +10,26 @@ function App() {
       <section className="island-shell rise-in relative overflow-hidden rounded-4xl px-6 py-10 sm:px-10 sm:py-14">
         <div className="pointer-events-none absolute -left-20 -top-24 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(79,184,178,0.32),transparent_66%)]" />
         <div className="pointer-events-none absolute -bottom-20 -right-20 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(47,106,74,0.18),transparent_66%)]" />
-        <p className="island-kicker mb-3">TanStack Start Base Template</p>
+        <p className="island-kicker mb-3">JagoJalan Nusantara</p>
         <h1 className="display-title mb-5 max-w-3xl text-4xl leading-[1.02] font-bold tracking-tight text-(--sea-ink) sm:text-6xl">
-          Start simple, ship quickly.
+          Lets start your journey with us
         </h1>
         <p className="mb-8 max-w-2xl text-base text-(--sea-ink-soft) sm:text-lg">
-          This base starter intentionally keeps things light: two routes, clean
-          structure, and the essentials you need to build from scratch.
+          Explore the natural beauty of the Lombok Island.
         </p>
         <div className="flex flex-wrap gap-3">
-          <a
-            href="/about"
+          <Link
+            to="/location"
             className="rounded-full border border-[rgba(50,143,151,0.3)] bg-[rgba(79,184,178,0.14)] px-5 py-2.5 text-sm font-semibold text-(--lagoon-deep) no-underline transition hover:-translate-y-0.5 hover:bg-[rgba(79,184,178,0.24)]"
           >
-            About This Starter
-          </a>
-          <a
-            href="https://tanstack.com/router"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full border border-[rgba(23,58,64,0.2)] bg-white/50 px-5 py-2.5 text-sm font-semibold text-(--sea-ink) no-underline transition hover:-translate-y-0.5 hover:border-[rgba(23,58,64,0.35)]"
+            Explore Locations
+          </Link>
+          <Link
+            to="/contact"
+            className="rounded-full border border-[rgba(50,143,151,0.3)] bg-[rgba(79,184,178,0.14)] px-5 py-2.5 text-sm font-semibold text-(--lagoon-deep) no-underline transition hover:-translate-y-0.5 hover:bg-[rgba(79,184,178,0.24)]"
           >
-            Router Guide
-          </a>
+            Get in touch
+          </Link>
         </div>
       </section>
 
@@ -65,7 +64,58 @@ function App() {
           </article>
         ))}
       </section>
+      <section className="island-shell rise-in relative overflow-hidden my-8 rounded-4xl px-6 py-10 sm:px-10 sm:py-14">
+        <div className="pointer-events-none absolute -left-20 -top-24 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(79,184,178,0.32),transparent_66%)]" />
+        <div className="pointer-events-none absolute -bottom-20 -right-20 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(47,106,74,0.18),transparent_66%)]" />
+        <h1 className="display-title mb-5 max-w-3xl text-4xl leading-[1.02] font-bold tracking-tight text-(--sea-ink) sm:text-6xl">
+          Recomended locations
+        </h1>
+        <p className="mb-8 max-w-2xl text-base text-(--sea-ink-soft) sm:text-lg">
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Rerum magni
+          repudiandae voluptas?
+        </p>
 
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 relative overflow-hidden">
+          {Location.map((items, index) => (
+            <div
+              className="island-shell feature-card rise-in rounded-2xl p-3"
+              style={{ animationDelay: `${index * 90 + 80}ms` }}
+              key={index}
+            >
+              <img src={items.src} alt={items.name} />
+              <Link
+                to="/location/$locationId"
+                params={{ locationId: items.name }}
+                className="mt-2"
+              >
+                <p className="font-medium text-transparent bg-linear-to-r from-cyan-400 to-fuchsia-500 bg-clip-text">
+                  {items.name}
+                </p>
+                <p>
+                  Rating :{' '}
+                  <span className="font-semibold text-gray-100">
+                    {items.rating}
+                  </span>{' '}
+                  / 10
+                </p>
+                <p>{items.description}</p>
+              </Link>
+            </div>
+          ))}
+        </div>
+        <div className="flex flex-wrap gap-3 mt-4">
+          <Link
+            to="/location"
+            className="rounded-full border border-[rgba(50,143,151,0.3)] bg-[rgba(79,184,178,0.14)] px-5 py-2.5 text-sm font-semibold text-(--lagoon-deep) no-underline transition hover:-translate-y-0.5 hover:bg-[rgba(79,184,178,0.24)]"
+          >
+            Discover more
+          </Link>
+        </div>
+      </section>
+      <section className="island-shell mt-8 rounded-2xl p-6">
+        <p className="island-kicker mb-2">Testimonials</p>
+        <ul></ul>
+      </section>
       <section className="island-shell mt-8 rounded-2xl p-6">
         <p className="island-kicker mb-2">Quick Start</p>
         <ul className="m-0 list-disc space-y-2 pl-5 text-sm text-(--sea-ink-soft)">
@@ -79,6 +129,16 @@ function App() {
           <li>
             Add routes in <code>src/routes</code> and tweak visual tokens in{' '}
             <code>src/styles.css</code>.
+          </li>
+          <li>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Possimus
+            quos iusto laboriosam aliquam sit, hic unde dolore dolores eligendi
+            officiis adipisci!
+          </li>
+          <li>
+            Lorem ipsum dolor sit, amet consectetur adipisicing elit. Distinctio
+            voluptatibus commodi debitis sint dolore quam nisi. Sunt hic
+            voluptatem unde.
           </li>
         </ul>
       </section>

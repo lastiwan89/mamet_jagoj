@@ -19,7 +19,19 @@ export const Route = createRootRoute({
         content: 'width=device-width, initial-scale=1',
       },
       {
-        title: 'TanStack Start Starter',
+        title: 'Jago Jalan Nusantara | Tour & Travel Guide',
+      },
+      {
+        description: 'Tour & Travel Guide Agency | Destination Lombok Island',
+      },
+      {
+        keyword: [
+          'lombok island',
+          'gili island',
+          'pink beach',
+          'rinjani mountain',
+          'mandalika international circuit',
+        ],
       },
     ],
     links: [
@@ -39,11 +51,9 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <HeadContent />
       </head>
-      <body className="font-sans antialiased [overflow-wrap:anywhere] selection:bg-[rgba(79,184,178,0.24)]">
+      <body className="font-sans antialiased wrap:anywhere selection:bg-[rgba(79,184,178,0.24)]">
         <Header />
-        <div className="root">
-  {children}
-</div>
+        <div className="root">{children}</div>
         <Footer />
         <TanStackDevtools
           config={{
